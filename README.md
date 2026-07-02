@@ -128,7 +128,7 @@ npm test
 | `/api/aadhaar/verify` | `POST` | `aadhaarNumber, entrepreneurName` | Validates checksum; initializes OTP sequence. | `200 OK` (Masked Aadhaar + Dev OTP) |
 | `/api/aadhaar/verify-otp`| `POST` | `aadhaarNumber, otp` | Verifies submitted OTP against localized memory. | `200 OK` |
 | `/api/pan/verify` | `POST` | `panNumber, panName` | Validates PAN architectural structure and extracts entity logic. | `200 OK` (Entity Type mapping) |
-| `/api/submit` | `POST` | `[formSchema]` | Finalizes onboarding; pushes immutable data to PostgreSQL. | `201 Created` (Submission ID) |
+| `/api/submit` | `POST` | `[formSchema]` | Finalizes onboarding; pushes immutable data to PostgreSQL.. | `201 Created` (Submission ID) |
 
 <br />
 
