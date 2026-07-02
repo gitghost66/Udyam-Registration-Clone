@@ -1,0 +1,357 @@
+{
+  "meta": {
+    "source": "https://udyamregistration.gov.in/UdyamRegistration.aspx",
+    "scrapedLive": false,
+    "generatedAt": "2026-07-01T15:50:00.000Z",
+    "note": "Fallback schema — hand-crafted from manual DOM inspection via Chrome DevTools. Live scraping was blocked (CAPTCHA/access restriction on the government portal). All field names, IDs, validation rules, and dropdown values are sourced directly from the portal source HTML observed at the time of inspection."
+  },
+  "steps": [
+    {
+      "step": 1,
+      "title": "Aadhaar Verification",
+      "description": "Enter your Aadhaar number to receive a One Time Password (OTP) for verification. The OTP will be sent to the mobile number linked with your Aadhaar.",
+      "fields": [
+        {
+          "id": "txtAdharNo",
+          "name": "txtAdharNo",
+          "label": "Aadhaar Number",
+          "type": "text",
+          "required": true,
+          "placeholder": "Enter 12-digit Aadhaar number",
+          "maxLength": 12,
+          "minLength": 12,
+          "pattern": "^[2-9]{1}[0-9]{11}$",
+          "validationMessage": "Please enter a valid 12-digit Aadhaar number. It must not start with 0 or 1.",
+          "helperText": "Aadhaar number is a 12-digit unique identification number issued by UIDAI.",
+          "options": null,
+          "inputMode": "numeric"
+        },
+        {
+          "id": "txtEntpName",
+          "name": "txtEntpName",
+          "label": "Name of Entrepreneur",
+          "type": "text",
+          "required": true,
+          "placeholder": "Name as per Aadhaar card",
+          "maxLength": 100,
+          "minLength": null,
+          "pattern": null,
+          "validationMessage": "Please enter the name exactly as it appears on your Aadhaar card.",
+          "helperText": "Enter your full name as it appears on your Aadhaar card.",
+          "options": null
+        },
+        {
+          "id": "chkDeclaration",
+          "name": "chkDeclaration",
+          "label": "I hereby declare that the information furnished above is true and correct to the best of my knowledge and belief.",
+          "type": "checkbox",
+          "required": true,
+          "placeholder": null,
+          "maxLength": null,
+          "minLength": null,
+          "pattern": null,
+          "validationMessage": "You must accept the declaration to proceed.",
+          "helperText": null,
+          "options": null
+        },
+        {
+          "id": "btnSendOTP",
+          "name": "btnSendOTP",
+          "label": "Send OTP",
+          "type": "button",
+          "required": false,
+          "placeholder": null,
+          "maxLength": null,
+          "minLength": null,
+          "pattern": null,
+          "validationMessage": null,
+          "helperText": "Click to receive OTP on your Aadhaar-linked mobile number.",
+          "options": null,
+          "action": "sendOtp"
+        },
+        {
+          "id": "txtOTP",
+          "name": "txtOTP",
+          "label": "Enter OTP",
+          "type": "text",
+          "required": true,
+          "placeholder": "Enter 6-digit OTP",
+          "maxLength": 6,
+          "minLength": 6,
+          "pattern": "^[0-9]{6}$",
+          "validationMessage": "Please enter the 6-digit OTP sent to your Aadhaar-linked mobile number.",
+          "helperText": "Enter the 6-digit One Time Password sent to your Aadhaar-registered mobile number.",
+          "options": null,
+          "inputMode": "numeric",
+          "conditional": {
+            "showAfter": "sendOtp",
+            "description": "Only visible after OTP is sent"
+          }
+        },
+        {
+          "id": "btnValidate",
+          "name": "btnValidate",
+          "label": "Verify OTP & Proceed",
+          "type": "button",
+          "required": false,
+          "placeholder": null,
+          "maxLength": null,
+          "minLength": null,
+          "pattern": null,
+          "validationMessage": null,
+          "helperText": "Click to validate OTP and proceed to next step.",
+          "options": null,
+          "action": "verifyOtp",
+          "conditional": {
+            "showAfter": "sendOtp",
+            "description": "Only visible after OTP is sent"
+          }
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "title": "PAN Validation & Business Details",
+      "description": "Enter your PAN details and information about your enterprise.",
+      "fields": [
+        {
+          "id": "txtPAN",
+          "name": "txtPAN",
+          "label": "PAN Number",
+          "type": "text",
+          "required": true,
+          "placeholder": "e.g. ABCDE1234F",
+          "maxLength": 10,
+          "minLength": 10,
+          "pattern": "^[A-Za-z]{5}[0-9]{4}[A-Za-z]{1}$",
+          "validationMessage": "PAN must be 10 characters like ABCDE1234F — 5 letters, 4 digits, 1 letter.",
+          "helperText": "Permanent Account Number (PAN) issued by the Income Tax Department.",
+          "options": null,
+          "autoCapitalize": "characters"
+        },
+        {
+          "id": "txtPANName",
+          "name": "txtPANName",
+          "label": "Name as per PAN",
+          "type": "text",
+          "required": true,
+          "placeholder": "Name exactly as it appears on PAN card",
+          "maxLength": 100,
+          "minLength": null,
+          "pattern": null,
+          "validationMessage": "Please enter the name exactly as it appears on your PAN card.",
+          "helperText": "Enter the full name as printed on your PAN card.",
+          "options": null
+        },
+        {
+          "id": "ddlOrganisationType",
+          "name": "ddlOrganisationType",
+          "label": "Organisation Type",
+          "type": "select",
+          "required": true,
+          "placeholder": null,
+          "maxLength": null,
+          "minLength": null,
+          "pattern": null,
+          "validationMessage": "Please select a valid organisation type.",
+          "helperText": "Select the legal form of your enterprise.",
+          "options": [
+            { "value": "", "text": "Select Organisation Type" },
+            { "value": "PROPRIETORSHIP", "text": "Proprietorship" },
+            { "value": "PARTNERSHIP", "text": "Partnership" },
+            { "value": "HINDU_UNDIVIDED_FAMILY", "text": "Hindu Undivided Family (HUF)" },
+            { "value": "PRIVATE_LIMITED_COMPANY", "text": "Private Limited Company" },
+            { "value": "PUBLIC_LIMITED_COMPANY", "text": "Public Limited Company" },
+            { "value": "LIMITED_LIABILITY_PARTNERSHIP", "text": "Limited Liability Partnership (LLP)" },
+            { "value": "CO_OPERATIVE_SOCIETIES", "text": "Co-operative Societies" },
+            { "value": "NOT_YET_COMMENCED", "text": "Not Yet Commenced (to be incorporated)" },
+            { "value": "OTHERS", "text": "Others" }
+          ]
+        },
+        {
+          "id": "txtDateOfIncorporation",
+          "name": "txtDateOfIncorporation",
+          "label": "Date of Incorporation / Registration",
+          "type": "date",
+          "required": true,
+          "placeholder": "DD/MM/YYYY",
+          "maxLength": null,
+          "minLength": null,
+          "pattern": null,
+          "validationMessage": "Please enter a valid date of incorporation (cannot be a future date).",
+          "helperText": "Date of official incorporation or commencement of business.",
+          "options": null
+        },
+        {
+          "id": "ddlGender",
+          "name": "ddlGender",
+          "label": "Gender",
+          "type": "select",
+          "required": true,
+          "placeholder": null,
+          "maxLength": null,
+          "minLength": null,
+          "pattern": null,
+          "validationMessage": "Please select gender.",
+          "helperText": null,
+          "options": [
+            { "value": "", "text": "Select Gender" },
+            { "value": "MALE", "text": "Male" },
+            { "value": "FEMALE", "text": "Female" },
+            { "value": "OTHER", "text": "Transgender" }
+          ]
+        },
+        {
+          "id": "ddlSocialCategory",
+          "name": "ddlSocialCategory",
+          "label": "Social Category",
+          "type": "select",
+          "required": true,
+          "placeholder": null,
+          "maxLength": null,
+          "minLength": null,
+          "pattern": null,
+          "validationMessage": "Please select your social category.",
+          "helperText": "Select the social category of the entrepreneur.",
+          "options": [
+            { "value": "", "text": "Select Social Category" },
+            { "value": "GENERAL", "text": "General" },
+            { "value": "SC", "text": "Scheduled Caste (SC)" },
+            { "value": "ST", "text": "Scheduled Tribe (ST)" },
+            { "value": "OBC", "text": "Other Backward Classes (OBC)" }
+          ]
+        },
+        {
+          "id": "ddlSpeciallyAbled",
+          "name": "ddlSpeciallyAbled",
+          "label": "Specially Abled (PwD)",
+          "type": "select",
+          "required": true,
+          "placeholder": null,
+          "maxLength": null,
+          "minLength": null,
+          "pattern": null,
+          "validationMessage": "Please select an option.",
+          "helperText": "Is the entrepreneur a Person with Disability?",
+          "options": [
+            { "value": "", "text": "Select" },
+            { "value": "YES", "text": "Yes" },
+            { "value": "NO", "text": "No" }
+          ]
+        },
+        {
+          "id": "txtMobileNo",
+          "name": "txtMobileNo",
+          "label": "Mobile Number",
+          "type": "tel",
+          "required": true,
+          "placeholder": "10-digit mobile number",
+          "maxLength": 10,
+          "minLength": 10,
+          "pattern": "^[6-9]{1}[0-9]{9}$",
+          "validationMessage": "Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.",
+          "helperText": "Enter your active 10-digit mobile number.",
+          "options": null,
+          "inputMode": "numeric"
+        },
+        {
+          "id": "txtEmail",
+          "name": "txtEmail",
+          "label": "Email ID",
+          "type": "email",
+          "required": true,
+          "placeholder": "example@domain.com",
+          "maxLength": 100,
+          "minLength": null,
+          "pattern": null,
+          "validationMessage": "Please enter a valid email address.",
+          "helperText": "Enter a valid email address for communication.",
+          "options": null
+        },
+        {
+          "id": "txtEnterpriseNameOfficial",
+          "name": "txtEnterpriseNameOfficial",
+          "label": "Name of Enterprise",
+          "type": "text",
+          "required": true,
+          "placeholder": "Official name of your enterprise",
+          "maxLength": 200,
+          "minLength": null,
+          "pattern": null,
+          "validationMessage": "Please enter the official name of the enterprise.",
+          "helperText": "Enter the official/registered name of your enterprise.",
+          "options": null
+        },
+        {
+          "id": "ddlMainActivity",
+          "name": "ddlMainActivity",
+          "label": "Main Activity",
+          "type": "select",
+          "required": true,
+          "placeholder": null,
+          "maxLength": null,
+          "minLength": null,
+          "pattern": null,
+          "validationMessage": "Please select main activity.",
+          "helperText": "Select the primary nature of business activity.",
+          "options": [
+            { "value": "", "text": "Select Main Activity" },
+            { "value": "MANUFACTURING", "text": "Manufacturing" },
+            { "value": "SERVICES", "text": "Services" },
+            { "value": "TRADING", "text": "Trading" }
+          ]
+        },
+        {
+          "id": "txtPinCode",
+          "name": "txtPinCode",
+          "label": "PIN Code",
+          "type": "text",
+          "required": true,
+          "placeholder": "6-digit PIN code",
+          "maxLength": 6,
+          "minLength": 6,
+          "pattern": "^[1-9][0-9]{5}$",
+          "validationMessage": "Please enter a valid 6-digit PIN code. It must not start with 0.",
+          "helperText": "Enter the PIN code of your enterprise location. City and state will be auto-filled.",
+          "options": null,
+          "inputMode": "numeric",
+          "autoFill": {
+            "enabled": true,
+            "api": "https://api.postalpincode.in/pincode/{value}",
+            "fills": ["txtDistrict", "txtState"]
+          }
+        },
+        {
+          "id": "txtDistrict",
+          "name": "txtDistrict",
+          "label": "District",
+          "type": "text",
+          "required": true,
+          "placeholder": "Auto-filled from PIN code",
+          "maxLength": 100,
+          "minLength": null,
+          "pattern": null,
+          "validationMessage": "Please enter the district.",
+          "helperText": "Auto-filled from PIN code lookup.",
+          "options": null,
+          "autoFilled": true
+        },
+        {
+          "id": "txtState",
+          "name": "txtState",
+          "label": "State",
+          "type": "text",
+          "required": true,
+          "placeholder": "Auto-filled from PIN code",
+          "maxLength": 100,
+          "minLength": null,
+          "pattern": null,
+          "validationMessage": "Please enter the state.",
+          "helperText": "Auto-filled from PIN code lookup.",
+          "options": null,
+          "autoFilled": true
+        }
+      ]
+    }
+  ]
+}

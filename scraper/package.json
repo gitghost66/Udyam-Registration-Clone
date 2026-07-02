@@ -1,0 +1,12 @@
+{
+  "name": "udyam-scraper",
+  "version": "1.0.0",
+  "description": "Puppeteer scraper for Udyam Registration portal form schema extraction",
+  "main": "scrape.js",
+  "scripts": {
+    "scrape": "node scrape.js"
+  },
+  "dependencies": {
+    "puppeteer": "^21.0.0"
+  }
+}

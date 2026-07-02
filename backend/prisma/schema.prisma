@@ -1,0 +1,85 @@
+// This is your Prisma schema file.
+// Learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ── Enums ─────────────────────────────────────────────────────────────────────
+
+// Sourced from the Udyam Registration portal dropdown (scraped/inspected)
+enum OrganizationType {
+  PROPRIETORSHIP
+  PARTNERSHIP
+  HINDU_UNDIVIDED_FAMILY
+  PRIVATE_LIMITED_COMPANY
+  PUBLIC_LIMITED_COMPANY
+  LIMITED_LIABILITY_PARTNERSHIP
+  CO_OPERATIVE_SOCIETIES
+  NOT_YET_COMMENCED
+  OTHERS
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+enum SocialCategory {
+  GENERAL
+  SC
+  ST
+  OBC
+}
+
+enum MainActivity {
+  MANUFACTURING
+  SERVICES
+  TRADING
+}
+
+
+
+model UdyamSubmission {
+  id                  String    @id @default(cuid())
+
+  // Step 1 — Aadhaar (stored masked, never in plaintext)
+  aadhaarMasked       String    // e.g. "XXXX XXXX 1234"
+  aadhaarChecksum     String    // Verhoeff checksum result for audit
+  entrepreneurName    String
+
+  // OTP verification state
+  otpVerified         Boolean   @default(false)
+  otpVerifiedAt       DateTime?
+
+  // Step 2 — PAN & business details
+  panNumber           String?
+  panName             String?
+  organisationType    OrganizationType?
+  dateOfIncorporation DateTime?
+  gender              Gender?
+  socialCategory      SocialCategory?
+  speciallyAbled      Boolean?
+  mobileNumber        String?
+  email               String?
+  enterpriseName      String?
+  mainActivity        MainActivity?
+  pinCode             String?
+  district            String?
+  state               String?
+
+  // Submission status
+  isComplete          Boolean   @default(false)
+
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  @@map("udyam_submissions")
+}
