@@ -1,137 +1,416 @@
 <div align="center">
-  <img src="https://img.shields.io/badge/Udyam_Registration_Clone-1A1A2E?style=for-the-badge&logo=next.js&logoColor=white" alt="Project Badge" />
-  
-  <h1 align="center">UDYAM / REGISTRATION _ CLONE</h1>
-  <p align="center">
-    <strong>A next-generation onboarding architecture redefining the Indian Government's Udyam Portal.</strong>
-    <br />
-    <i>Clean. Modern. Fintech-grade.</i>
-  </p>
 
-  <p align="center">
-    <img src="https://img.shields.io/badge/Next.js-App_Router-black?style=flat-square&logo=next.js" alt="Next.js" />
-    <img src="https://img.shields.io/badge/TailwindCSS-v3.0-38B2AC?style=flat-square&logo=tailwind-css" alt="Tailwind" />
-    <img src="https://img.shields.io/badge/Node.js-Backend-339933?style=flat-square&logo=node.js" alt="Node" />
-    <img src="https://img.shields.io/badge/PostgreSQL-Database-336791?style=flat-square&logo=postgresql" alt="PostgreSQL" />
-    <img src="https://img.shields.io/badge/Prisma-ORM-2D3748?style=flat-square&logo=prisma" alt="Prisma" />
-  </p>
+<img src="https://img.shields.io/badge/Udyam_Registration_Clone-1A1A2E?style=for-the-badge&logo=next.js&logoColor=white" alt="Project Badge" />
+
+<h1>🏛️ Udyam Registration Clone</h1>
+
+<p><strong>A next-generation, full-stack reimplementation of the Indian Government's Udyam MSME Portal.</strong><br/>
+<i>Schema-driven. Fintech-grade. Built for scale.</i></p>
+
+<p>
+  <img src="https://img.shields.io/badge/Next.js_16-App_Router-black?style=flat-square&logo=next.js" alt="Next.js" />
+  <img src="https://img.shields.io/badge/React_19-UI-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/TailwindCSS_v4-Styling-38B2AC?style=flat-square&logo=tailwind-css" alt="Tailwind" />
+  <img src="https://img.shields.io/badge/Node.js-Express-339933?style=flat-square&logo=node.js" alt="Node" />
+  <img src="https://img.shields.io/badge/PostgreSQL_15-Database-336791?style=flat-square&logo=postgresql" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Prisma_5-ORM-2D3748?style=flat-square&logo=prisma" alt="Prisma" />
+  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker" alt="Docker" />
+  <img src="https://img.shields.io/badge/Jest-Testing-C21325?style=flat-square&logo=jest" alt="Jest" />
+</p>
+
 </div>
 
-<hr />
+---
 
-## ❖ ARCHITECTURE // SYSTEM_OVERVIEW
+## 📖 Table of Contents
 
-This monorepo is engineered into three primary modules, ensuring decoupled scalability and seamless state management.
+- [Overview](#overview)
+- [Architecture](#architecture)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Option A — Docker (Recommended)](#option-a--docker-recommended)
+  - [Option B — Manual Setup](#option-b--manual-setup)
+- [API Reference](#api-reference)
+- [Database Schema](#database-schema)
+- [Verification Logic](#verification-logic)
+- [Testing](#testing)
+- [Design System](#design-system)
+- [Limitations & Disclaimers](#limitations--disclaimers)
 
-| Module | Core Tech | Description |
+---
+
+## Overview
+
+This project is a **production-quality clone** of the official [Udyam Registration Portal](https://udyamregistration.gov.in/), designed to reverse-engineer, study, and improve upon the form architecture of India's MSME onboarding system.
+
+It covers the **complete registration flow**:
+
+1. **Aadhaar Verification** → Verhoeff checksum validation + simulated OTP dispatch
+2. **PAN Verification** → Deep regex structural validation + entity classification
+3. **Enterprise Details** → Full multi-field form with PIN-to-district/state auto-fill
+4. **Submission** → Immutable persistence to PostgreSQL via Prisma ORM
+
+> [!IMPORTANT]
+> **Mocked External Integrations:** Real Aadhaar OTP delivery and PAN verification require licensed access to government APIs (UIDAI / NSDL) which are not publicly accessible. This project simulates them locally. See [Verification Logic](#verification-logic) for details.
+
+---
+
+## Architecture
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                        MONOREPO                             │
+│                                                             │
+│  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐  │
+│  │   /scraper   │    │   /backend   │    │  /frontend   │  │
+│  │              │    │              │    │              │  │
+│  │  Puppeteer   │───▶│ Express API  │◀───│  Next.js 16  │  │
+│  │  Headless    │    │ Prisma ORM   │    │  React 19    │  │
+│  │  Form Schema │    │ PostgreSQL   │    │  TypeScript  │  │
+│  │  Extraction  │    │ Zod + Jest   │    │  Tailwind v4 │  │
+│  └──────────────┘    └──────┬───────┘    └──────────────┘  │
+│                             │                               │
+│                      ┌──────▼───────┐                       │
+│                      │  PostgreSQL  │                       │
+│                      │  (Docker /   │                       │
+│                      │   Cloud)     │                       │
+│                      └──────────────┘                       │
+└─────────────────────────────────────────────────────────────┘
+```
+
+| Module | Core Tech | Role |
 | :--- | :--- | :--- |
-| 🗄️ **`/scraper`** | Puppeteer | Autonomous extraction scripts targeting the live form schema from the official Udyam portal. |
-| ⚙️ **`/backend`** | Node/Express/Prisma | Robust API engine handling state persistence, structural validations, and logic orchestration. |
-| 💠 **`/frontend`** | Next.js/Tailwind | Glassmorphic, highly reactive interface driven by dynamically generated UI schemas. |
+| 🕷️ **`/scraper`** | Puppeteer | Headless extraction of field IDs, dropdown matrices, and validation rules from the live Udyam portal. Falls back to a hand-crafted schema when CAPTCHA/Cloudflare intervenes. |
+| ⚙️ **`/backend`** | Express · Prisma · Zod | REST API engine handling verification logic, OTP state management, structural validation, and PostgreSQL persistence. |
+| 💠 **`/frontend`** | Next.js · React 19 · Tailwind v4 | Schema-driven glassmorphic UI. Components are dynamically rendered from `form-schema.json`, so UI changes require zero JSX rewrites. |
 
-<br />
+---
 
-> [!IMPORTANT]  
-> ### 🛡️ Verification Scope & Cryptographic Limitations
-> **Mocked External Integrations:** Real Aadhaar OTP delivery and PAN verification require highly restricted, licensed access to government APIs (UIDAI/NSDL) which are not accessible. 
-> 
-> *   **Aadhaar Verification:** Employs the **Verhoeff checksum algorithm** and length/format checks. OTPs are securely generated in-memory during development without external network dispatch.
-> *   **PAN Structuring:** Operates via deep regex validation `[A-Z]{5}[0-9]{4}[A-Z]{1}` and entity classification mapping (e.g., 'P' for Person, 'C' for Company).
+## Tech Stack
 
-<br />
+### Frontend
+| Technology | Version | Purpose |
+| :--- | :--- | :--- |
+| Next.js | 16.2.9 | App Router, SSR, routing |
+| React | 19.2.4 | UI component model |
+| TypeScript | ^5 | Type safety across all components |
+| Tailwind CSS | ^4 | Utility-first styling |
+| React Hook Form | ^7.80 | Performant form state management |
+| Zod | ^4.4.3 | Client-side schema validation |
+| Axios | ^1.18 | HTTP client for API calls |
 
-## ❖ 01. SCRAPING / ENGINE
+### Backend
+| Technology | Version | Purpose |
+| :--- | :--- | :--- |
+| Node.js | ≥ 18.0 | Runtime |
+| Express | ^4.19 | HTTP server & routing |
+| Prisma | ^5.14 | ORM & database migrations |
+| PostgreSQL | 15 | Primary data store |
+| Zod | ^3.23 | Server-side request validation |
+| Morgan | ^1.10 | HTTP request logging |
+| Jest + Supertest | ^29 · ^7 | Unit & integration testing |
 
-The `/scraper` module deploys headless Puppeteer scripts designed to seamlessly bypass standard rate-limits and scrape field metadata (IDs, names, types, placeholders, dropdown matrices, and validation rules).
+### Infrastructure
+| Technology | Purpose |
+| :--- | :--- |
+| Docker + Compose | One-command local environment with Postgres + backend + frontend |
+| Puppeteer | Headless browser automation for form schema scraping |
 
-**[ CAPTCHA_BYPASS & FALLBACK ]**  
-When heavily protected endpoints (Cloudflare/CAPTCHA) interrupt the headless sequence, the engine falls back to a meticulously hand-crafted schema mapped directly from the live DOM. The output, `form-schema.json`, structurally dictates the React interface.
+---
 
-<br />
+## Project Structure
 
-## ❖ 02. SYSTEM / DEPLOYMENT
+```
+Udyam Registration Clone/
+├── docker-compose.yml          # Full-stack Docker orchestration
+│
+├── scraper/
+│   ├── scrape.js               # Puppeteer extraction script
+│   └── output/                 # Generated form-schema.json
+│
+├── backend/
+│   ├── server.js               # Entry point (port 5000)
+│   ├── Dockerfile
+│   ├── .env.example            # Environment variable template
+│   ├── prisma/
+│   │   └── schema.prisma       # Database models & enums
+│   └── src/
+│       ├── app.js              # Express app setup
+│       ├── controllers/
+│       │   ├── aadhaarController.js
+│       │   ├── panController.js
+│       │   └── submissionController.js
+│       ├── services/
+│       │   ├── aadhaarValidator.js   # Verhoeff algorithm
+│       │   ├── panValidator.js       # Regex + entity mapping
+│       │   └── mockOtpService.js     # In-memory OTP store
+│       ├── routes/
+│       ├── validators/
+│       └── middleware/
+│
+└── frontend/
+    ├── Dockerfile
+    ├── src/
+    │   ├── app/
+    │   │   ├── layout.tsx
+    │   │   ├── page.tsx          # Multi-step form orchestrator
+    │   │   └── globals.css
+    │   ├── components/
+    │   │   ├── AadhaarStep.tsx   # Step 1: Aadhaar + OTP
+    │   │   ├── PanStep.tsx       # Step 2: PAN + enterprise details
+    │   │   ├── FormField.tsx     # Schema-driven field renderer
+    │   │   ├── ProgressTracker.tsx
+    │   │   └── SuccessScreen.tsx
+    │   ├── data/                 # form-schema.json
+    │   └── lib/                  # API helpers & utilities
+    └── public/
+```
 
-### [ PREREQUISITES ]
-*   `Node.js v18.0.0+`
-*   `PostgreSQL Server` (Cloud or Localized)
-*   `NPM / Yarn / Pnpm`
+---
 
-### [ INITIALIZATION ]
+## Getting Started
+
+### Prerequisites
+
+- **Node.js** ≥ 18.0.0
+- **npm** / yarn / pnpm
+- **Docker & Docker Compose** *(for Option A)*
+- **PostgreSQL** server *(for Option B manual setup)*
+
+### Option A — Docker (Recommended)
+
+Spin up the entire stack (Postgres + Backend + Frontend) with a single command:
 
 ```bash
-# Clone the repository matrix
+git clone <repository-url>
+cd "Udyam Registration Clone"
+
+docker compose up --build
+```
+
+| Service | URL |
+| :--- | :--- |
+| 🌐 Frontend | http://localhost:3000 |
+| ⚙️ Backend API | http://localhost:5000 |
+| 🗄️ PostgreSQL | localhost:5432 |
+
+> [!TIP]
+> The backend container automatically runs `prisma db push` before starting, so no manual migration step is needed.
+
+To stop and clean up:
+```bash
+docker compose down -v   # -v also removes the postgres volume
+```
+
+---
+
+### Option B — Manual Setup
+
+#### 1. Clone the repository
+
+```bash
 git clone <repository-url>
 cd "Udyam Registration Clone"
 ```
 
-#### // BACKEND_NODE
+#### 2. Backend
 
 ```bash
 cd backend
 npm install
 
-# Initialize secure environment parameters
+# Copy and fill in environment variables
 cp .env.example .env
+```
 
-# Example DATABASE_URL configuration:
-# DATABASE_URL="postgresql://user:password@localhost:5432/udyam_clone?schema=public"
+Edit `.env`:
+```env
+DATABASE_URL="postgresql://user:password@localhost:5432/udyam_clone?schema=public"
+DIRECT_URL="postgresql://user:password@localhost:5432/udyam_clone?schema=public"
+PORT=5000
+NODE_ENV=development
+```
 
-# Synchronize ORM to PostgreSQL
+```bash
+# Push schema to your PostgreSQL instance
 npm run db:push
 
-# Ignite the backend engine (Port 5000)
+# Start the dev server (port 5000, hot-reload via nodemon)
 npm run dev
 ```
 
-#### // FRONTEND_NODE
+#### 3. Frontend
 
 ```bash
 cd frontend
 npm install
 
-# .env.local dynamically routes NEXT_PUBLIC_API_URL to http://localhost:5000
+# .env.local is pre-configured to point to http://localhost:5000
+# Edit NEXT_PUBLIC_API_URL if your backend runs on a different port
 
-# Ignite the client interface (Port 3000)
 npm run dev
 ```
-🌐 **Access Interface:** `http://localhost:3000`
 
-<br />
+🌐 **Access the app at:** `http://localhost:3000`
 
-## ❖ 03. QUALITY_ASSURANCE / TESTING
+#### 4. (Optional) Run the Scraper
 
-The backend is armored with a comprehensive Jest test suite, validating cryptographic checksum algorithms, deep structural PAN mapping, and full API integration layers using `supertest`.
+```bash
+cd scraper
+npm install
+node scrape.js
+# Output written to scraper/output/form-schema.json
+```
+
+> [!NOTE]
+> If the live Udyam portal is protected by Cloudflare/CAPTCHA, the scraper falls back to a pre-built hand-crafted schema. The output `form-schema.json` is then copied into `frontend/src/data/` to drive the UI.
+
+---
+
+## API Reference
+
+Base URL: `http://localhost:5000`
+
+### Aadhaar
+
+| Method | Endpoint | Request Body | Description | Response |
+| :---: | :--- | :--- | :--- | :--- |
+| `POST` | `/api/aadhaar/verify` | `{ aadhaarNumber, entrepreneurName }` | Runs Verhoeff checksum; initialises OTP sequence in memory | `200` — masked Aadhaar + dev OTP |
+| `POST` | `/api/aadhaar/verify-otp` | `{ aadhaarNumber, otp }` | Validates submitted OTP against in-memory store | `200` — verified |
+
+### PAN
+
+| Method | Endpoint | Request Body | Description | Response |
+| :---: | :--- | :--- | :--- | :--- |
+| `POST` | `/api/pan/verify` | `{ panNumber, panName }` | Validates PAN structure `[A-Z]{5}[0-9]{4}[A-Z]{1}` and maps entity type | `200` — entity type (Person / Company / etc.) |
+
+### Submission
+
+| Method | Endpoint | Request Body | Description | Response |
+| :---: | :--- | :--- | :--- | :--- |
+| `POST` | `/api/submit` | Full form schema payload | Finalises onboarding; persists record to PostgreSQL | `201` — `{ submissionId }` |
+
+---
+
+## Database Schema
+
+The core `UdyamSubmission` model captures the entire registration lifecycle:
+
+```prisma
+model UdyamSubmission {
+  id                  String            @id @default(cuid())
+
+  // Step 1 — Aadhaar (never stored in plaintext)
+  aadhaarMasked       String            // "XXXX XXXX 1234"
+  aadhaarChecksum     String            // Verhoeff result for audit trail
+  entrepreneurName    String
+  otpVerified         Boolean           @default(false)
+  otpVerifiedAt       DateTime?
+
+  // Step 2 — PAN & Enterprise
+  panNumber           String?
+  panName             String?
+  organisationType    OrganizationType?
+  dateOfIncorporation DateTime?
+  gender              Gender?
+  socialCategory      SocialCategory?
+  speciallyAbled      Boolean?
+  mobileNumber        String?
+  email               String?
+  enterpriseName      String?
+  mainActivity        MainActivity?
+  pinCode             String?
+  district            String?
+  state               String?
+
+  isComplete          Boolean           @default(false)
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+}
+```
+
+**Enums:** `OrganizationType` · `Gender` · `SocialCategory` · `MainActivity`
+
+---
+
+## Verification Logic
+
+### Aadhaar Validation
+
+- **Verhoeff Checksum Algorithm** — the same check-digit algorithm used by UIDAI to validate Aadhaar numbers.
+- Length and digit-only format checks.
+- **OTP:** A random 6-digit OTP is generated server-side and held in memory (keyed by masked Aadhaar). No external SMS/email gateway is used — the OTP is returned in the dev response for testing.
+- **Privacy:** Raw Aadhaar digits are **never** persisted. Only the masked representation (`XXXX XXXX 1234`) and the checksum result are stored.
+
+### PAN Validation
+
+- Regex pattern: `[A-Z]{5}[0-9]{4}[A-Z]{1}`
+- **Entity type extraction** from the 4th character:
+
+| Character | Entity Type |
+| :---: | :--- |
+| `P` | Individual (Person) |
+| `C` | Company |
+| `H` | Hindu Undivided Family |
+| `F` | Firm / LLP |
+| `A` | AOP / BOI |
+| `T` | Trust |
+
+---
+
+## Testing
+
+The backend ships with a Jest test suite covering:
+
+- **Unit tests** — Verhoeff checksum correctness, PAN regex edge cases, entity classification mapping.
+- **Integration tests** — Full API layer tested via `supertest` against real Express routes.
 
 ```bash
 cd backend
 npm test
 ```
-> [!WARNING]  
-> Ensure your test environment does not mutate production PostgreSQL tables. Configure an ephemeral test DB instance inside your `.env` or `tests/api.test.js`.
 
-<br />
+> [!WARNING]
+> Ensure your test environment does **not** point at your production PostgreSQL database. Configure a separate test DB or use an in-memory mock inside `tests/api.test.js`.
 
-## ❖ 04. DESIGN / AESTHETICS & UX
+Useful scripts:
 
-- **[ DYNAMIC UI RENDERING ]** The frontend leverages a schema-driven `FormField` component reading from `form-schema.json`. UI mutations require zero JSX rewrites.
-- **[ FINTECH AESTHETIC ]** Deep violet and indigo tones intersect with glassmorphism, dynamic gradients, and reactive focus-rings to synthesize high user trust and ultra-low cognitive load.
-- **[ MICRO_INTERACTIONS ]** Driven by React Hook Form, the client validates input instantly. Simulated latency algorithms create organic, human-like feedback loops during remote operations.
-- **[ DATA CIPHERING ]** Aadhaar identities are immediately masked (`XXXX XXXX 1234`) upon payload receipt. No raw identities are persistently stored.
-- **[ SMART POPULATION ]** Intelligent PIN code auto-fill drastically minimizes user friction, extrapolating District and State metrics from a 6-digit input.
+```bash
+npm run db:push       # Sync Prisma schema → DB (no migration history)
+npm run db:migrate    # Create a versioned migration
+npm run db:studio     # Open Prisma Studio GUI at http://localhost:5555
+```
 
-<br />
+---
 
-## ❖ 05. API_GATEWAY / ENDPOINTS
+## Design System
 
-| Endpoint | Method | Payload | Function | Response |
-| :--- | :---: | :--- | :--- | :--- |
-| `/api/aadhaar/verify` | `POST` | `aadhaarNumber, entrepreneurName` | Validates checksum; initializes OTP sequence. | `200 OK` (Masked Aadhaar + Dev OTP) |
-| `/api/aadhaar/verify-otp`| `POST` | `aadhaarNumber, otp` | Verifies submitted OTP against localized memory. | `200 OK` |
-| `/api/pan/verify` | `POST` | `panNumber, panName` | Validates PAN architectural structure and extracts entity logic. | `200 OK` (Entity Type mapping) |
-| `/api/submit` | `POST` | `[formSchema]` | Finalizes onboarding; pushes immutable data to PostgreSQL... | `201 Created` (Submission ID) |
+The frontend is built around a **glassmorphic, fintech-grade aesthetic**:
 
-<br />
+- **Colour palette** — Deep violet and indigo tones (`#1A1A2E` base), layered with translucent glass cards and dynamic gradient accents.
+- **Schema-driven rendering** — `FormField.tsx` reads from `form-schema.json` to render any input type (text, select, radio, date, etc.). Adding new fields requires only a JSON update — zero JSX changes.
+- **Micro-interactions** — React Hook Form drives instant client-side validation with simulated async latency for a human-like feel.
+- **Smart PIN auto-fill** — A 6-digit PIN code input automatically extrapolates District and State, minimising manual data entry.
+- **Aadhaar masking** — Identity is masked client-side on blur and server-side on receipt. No raw identity is ever persisted.
+- **Progress tracker** — Visual step indicator guides the user through the multi-stage form.
+
+---
+
+## Limitations & Disclaimers
+
+> [!CAUTION]
+> This project is **strictly for educational and research purposes**. It is not affiliated with, endorsed by, or a substitute for the official Government of India Udyam Registration Portal.
+
+- Real Aadhaar OTP delivery requires a licensed UIDAI partner integration (not included).
+- Real PAN verification requires NSDL/Protean API access (not included).
+- The Puppeteer scraper is designed to read publicly visible form structure only (field names, types, dropdowns) — not any personal data.
+- Do **not** deploy this publicly with real citizen data.
+
+---
 
 <div align="center">
-  <p><sub>SYSTEM ARCHITECTURE DESIGNED FOR SEAMLESS SCALABILITY</sub></p>
+  <sub>Built with ❤️ for learning · System architecture designed for seamless scalability</sub>
 </div>
